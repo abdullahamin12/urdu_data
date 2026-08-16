@@ -1,0 +1,39 @@
+# Virtual environment & caches
+venv/
+__pycache__/
+*.pyc
+
+# Data directories & outputs (strictly code only, NO data in git)
+main/pipeline_output/
+main/downloaded_pages/
+archive_old_snapshots/
+text_dataset_harvest/staging/
+text_dataset_harvest/state/
+downloaded_pages/
+work_queue/
+*.csv
+*.tsv
+*.jsonl
+*.txt
+*.json
+
+# Logs & locks
+*.log
+*.lock
+
+# Model weights & binary data (large binaries, not source)
+*.pth
+*.pt
+*.bin
+*.pkl
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Secrets
+.env
+*.env
+text_dataset_harvest/.env
+text_dataset_harvest/sources_manifest.md
+text_dataset_harvest/error_log.txt

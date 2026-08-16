@@ -1,0 +1,29 @@
+Live OCR output is NOT kept in this folder long-term.
+
+The pipeline (main/run.py) processes books in batches, and after each
+batch finishes it copies the merged JSONL to the network share and then
+DELETES its local copy on purpose (see save_to_network() in run.py).
+That is why this folder often looks empty of recent data even while the
+pipeline is actively producing it.
+
+Live / accumulated dataset:
+  \\10.3.16.100\abdullahamin\Urdu_Dataset_Chunks
+
+Local, only while a batch is actively being processed (should be empty
+between batches):
+  main\pipeline_output\urdu_dataset_part_*.jsonl
+
+Progress checkpoint (which books are already done):
+  main\pipeline_output\checkpoint.json
+
+Logs:
+  main\pipeline.log     - the pipeline's own detailed log
+  main\launcher.log     - start/stop/restart log from start_pipeline.ps1
+
+Old one-off exports from early April 2026 (not the live pipeline output)
+have been moved to archive_old_snapshots\.
+
+As of 2026-08-07: 277 books done, network share holds ~4.6GB across the
+batch files (including a recovered batch from a crashed run). Pipeline
+is registered as Scheduled Task "UrduLLM_Pipeline" (runs at logon, auto
+restarts on crash via start_pipeline.ps1).
